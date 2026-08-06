@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MANQI LI — Mandy · Growth &amp; Influencer Marketing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #0A0A0A;
+    --ink-2: #141414;
+    --paper: #F4F4F2;
+    --paper-2: #EAEAE7;
+    --line: rgba(10,10,10,0.12);
+    --line-dark: rgba(255,255,255,0.14);
+    --lemon: #F3E35C;
+    --gray: #8C8C88;
+    --mono: 'Space Grotesk', sans-serif;
+    --sc: 'Noto Sans SC', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sc);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{display:block;width:100%;height:100%;object-fit:cover;}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:28px 48px;
+    mix-blend-mode:difference;
+    color:#fff;
+  }
+  .nav-mark{font-family:var(--mono);font-weight:700;font-size:15px;letter-spacing:0.12em;}
+  .nav-links{display:flex;gap:36px;font-size:13px;letter-spacing:0.06em;}
+  .nav-links span{opacity:0.55;font-family:var(--mono);font-size:11px;margin-right:6px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    height:100vh;
+    min-height:720px;
+    background:radial-gradient(120% 120% at 20% 10%, #1c1c1c 0%, var(--ink) 55%, #000 100%);
+    color:#fff;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    overflow:hidden;
+  }
+  .hero-field{
+    position:absolute; inset:0;
+    pointer-events:none;
+  }
+  .float-card{
+    position:absolute;
+    width:150px;height:190px;
+    border:1px solid rgba(255,255,255,0.18);
+    background-size:cover;background-position:center;
+    opacity:0;
+    transform:translate3d(0,26px,0) scale(.96);
+    transition:transform .35s cubic-bezier(.2,.7,.2,1), opacity .6s ease;
+    filter:grayscale(.15) saturate(1.05);
+  }
+  .float-card::after{
+    content:'';
+    position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.65) 100%);
+  }
+  .float-card .tag{
+    position:absolute;left:10px;bottom:10px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.08em;
+    color:#fff;opacity:.9;z-index:2;
+  }
+  .float-card.show{opacity:1; transform:translate3d(0,0,0) scale(1);}
+
+  .hero-copy{
+    position:relative;z-index:5;
+    padding:0 48px 64px;
+  }
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;letter-spacing:.2em;
+    color:#fff; text-transform:uppercase;
+    margin-bottom:18px;
+    display:flex;align-items:center;gap:10px;
+    opacity:.75;
+  }
+  .eyebrow::before{content:'';width:26px;height:1px;background:#fff;display:inline-block;opacity:.6;}
+
+  h1.name{
+    font-family:var(--mono);
+    font-weight:700;
+    font-size:clamp(48px, 9vw, 128px);
+    line-height:0.94;
+    letter-spacing:-0.01em;
+    text-transform:uppercase;
+  }
+  h1.name em{
+    font-style:normal;
+    color:transparent;
+    -webkit-text-stroke:1.5px rgba(255,255,255,0.85);
+  }
+  .hero-sub{
+    margin-top:22px;
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:40px;
+    flex-wrap:wrap;
+    border-top:1px solid var(--line-dark);
+    padding-top:22px;
+  }
+  .role-line{
+    font-size:15px;
+    color:rgba(255,255,255,0.6);
+    font-family:var(--sc);
+    max-width:360px;
+  }
+  .role-line b{color:#fff;font-weight:500;}
+  .bio-lemon{
+    max-width:480px;
+    color:var(--lemon);
+    font-size:16px;
+    line-height:1.7;
+    font-weight:500;
+    letter-spacing:.01em;
+  }
+  .scroll-cue{
+    position:absolute;right:48px;bottom:28px;
+    font-family:var(--mono);font-size:11px;color:rgba(255,255,255,0.5);
+    display:flex;align-items:center;gap:8px;
+    writing-mode:vertical-rl;
+    z-index:5;
+  }
+  .scroll-cue .dot{width:6px;height:6px;border-radius:50%;background:var(--lemon);writing-mode:horizontal-tb;}
+
+  /* ---------- STATS ---------- */
+  .stats{
+    background:var(--ink);
+    color:#fff;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+  }
+  .stat{
+    padding:44px 32px;
+    border-right:1px solid var(--line-dark);
+    position:relative;
+  }
+  .stat:last-child{border-right:none;}
+  .stat .num{
+    font-family:var(--mono);font-weight:700;
+    font-size:clamp(28px,3vw,42px);
+    color:#fff;
+  }
+  .stat .num sup{font-size:0.4em;margin-left:2px;color:var(--lemon);font-weight:600;}
+  .stat .label{margin-top:8px;font-size:13px;color:rgba(255,255,255,0.5);}
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section{padding:120px 48px;}
+  .section-head{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    margin-bottom:56px;flex-wrap:wrap;gap:20px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:24px;
+  }
+  .section-head .kicker{
+    font-family:var(--mono);font-size:12px;letter-spacing:.16em;
+    color:var(--gray);text-transform:uppercase;margin-bottom:10px;
+  }
+  .section-head h2{
+    font-size:clamp(28px,3.4vw,44px);
+    font-weight:700;
+    letter-spacing:-0.01em;
+  }
+  .section-head p{max-width:340px;font-size:14px;color:#5b5b58;line-height:1.7;}
+
+  /* ---------- MASONRY ---------- */
+  .masonry{
+    column-count:3;
+    column-gap:2px;
+    background:var(--line);
+  }
+  @media(max-width:1000px){.masonry{column-count:2;}}
+  @media(max-width:640px){.masonry{column-count:1;}}
+  .proj{
+    break-inside:avoid;
+    background:var(--paper);
+    margin-bottom:2px;
+    overflow:hidden;
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .proj.in{opacity:1;transform:translateY(0);}
+  .proj .thumb{
+    width:100%;
+    aspect-ratio:var(--ar,4/3);
+    position:relative;
+    overflow:hidden;
+    background:#000;
+  }
+  .proj .thumb img{transition:transform .5s ease;}
+  .proj:hover .thumb img{transform:scale(1.04);}
+  .proj .thumb .metric{
+    position:absolute;left:16px;bottom:16px;
+    font-family:var(--mono);font-weight:700;color:#fff;font-size:24px;
+    text-shadow:0 2px 14px rgba(0,0,0,0.55);
+    z-index:2;
+  }
+  .proj .thumb::before{
+    content:'';position:absolute;inset:0;z-index:1;
+    background:linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%);
+  }
+  .proj .body{padding:20px 22px 26px;}
+  .proj .cat{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--gray);text-transform:uppercase;}
+  .proj h3{font-size:18px;font-weight:700;margin-top:8px;}
+  .proj p{font-size:13px;color:#5b5b58;margin-top:8px;line-height:1.6;}
+
+  /* ---------- ABOUT / SKILLS ---------- */
+  .about{
+    background:var(--paper-2);
+    display:grid;grid-template-columns:1fr 1fr;gap:60px;
+  }
+  @media(max-width:900px){.about{grid-template-columns:1fr;}}
+  .about-text p{font-size:15px;line-height:1.9;color:#33332f;margin-bottom:18px;}
+  .skill-list{display:flex;flex-direction:column;}
+  .skill-row{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:18px 0;border-bottom:1px solid var(--line);
+  }
+  .skill-row .n{font-family:var(--mono);font-size:12px;color:var(--gray);}
+  .skill-row .t{font-size:15px;font-weight:500;flex:1;margin-left:16px;}
+  .skill-row .p{font-family:var(--mono);font-size:12px;color:#a3a39d;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--ink);color:#fff;
+    padding:90px 48px 40px;
+  }
+  footer h2{
+    font-family:var(--mono);
+    font-size:clamp(32px,6vw,72px);
+    font-weight:700;letter-spacing:-0.01em;
+    margin-bottom:30px;
+  }
+  footer .lemon-cta{color:var(--lemon);}
+  .foot-grid{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    padding-top:40px;border-top:1px solid var(--line-dark);
+    flex-wrap:wrap;gap:20px;
+  }
+  .foot-links{display:flex;gap:28px;font-size:13px;color:rgba(255,255,255,0.6);}
+  .foot-links a:hover{color:var(--lemon);}
+  .foot-note{font-family:var(--mono);font-size:11px;color:rgba(255,255,255,0.35);}
+
+  ::selection{background:var(--lemon);color:#0A0A0A;}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-mark">MANQI LI / MANDY</div>
+  <div class="nav-links">
+    <a href="#work"><span>01</span>WORK</a>
+    <a href="#about"><span>02</span>ABOUT</a>
+    <a href="#contact"><span>03</span>CONTACT</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-field" id="heroField"></div>
+  <div class="hero-copy">
+    <div class="eyebrow">Growth &amp; Influencer Marketing · 2025 Review</div>
+    <h1 class="name">MANQI <em>LI</em></h1>
+    <div class="hero-sub">
+      <div class="role-line">品牌营销中心 · <b>红人 / 社媒 / 站外增长</b><br/>English name Mandy — 用数据驱动内容，用内容驱动增长。</div>
+      <div class="bio-lemon">一年内带动 8700+ 转化订单，粉丝增长 1021%，与 130+ KOL 合作跑出可复制的红人增长模型。</div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span class="dot"></span>SCROLL</div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stat"><div class="num">8,722</div><div class="label">红人渠道回收订单</div></div>
+  <div class="stat"><div class="num">130<sup>+</sup></div><div class="label">合作 KOL 数量</div></div>
+  <div class="stat"><div class="num">1021<sup>%</sup></div><div class="label">TikTok 粉丝同比增长</div></div>
+  <div class="stat"><div class="num">169<sup>%</sup></div><div class="label">年度 DEAL 完成率</div></div>
+</section>
+
+<!-- WORK / MASONRY -->
+<section class="section" id="work">
+  <div class="section-head">
+    <div>
+      <div class="kicker">Selected Work · 2025</div>
+      <h2>项目瀑布流</h2>
+    </div>
+    <p>红人推广、社媒运营、站外投放三条线的年度真实案例截图，均来自 TikTok / Instagram 实际运营数据。</p>
+  </div>
+
+  <div class="masonry" id="masonry">
+
+    <div class="proj" style="--ar:394/620;">
+      <div class="thumb"><img src="assets/hero-cocktail.jpg" alt="夏日场景植入内容 56.6万播放" loading="lazy"><div class="metric">56.6万播放</div></div>
+      <div class="body">
+        <div class="cat">TikTok · 场景化内容</div>
+        <h3>夏日海边场景植入</h3>
+        <p>结合饮品、水果等生活场景拍摄产品植入内容，单条播放 56.6 万，带动季节性种草。</p>
+      </div>
+    </div>
+
+    <div class="proj" style="--ar:900/1605;">
+      <div class="thumb"><img src="assets/grid-spring.jpg" alt="春季内容矩阵" loading="lazy"></div>
+      <div class="body">
+        <div class="cat">TikTok · 内容矩阵</div>
+        <h3>春季场景内容矩阵</h3>
+        <p>围绕春季出行、居家场景批量产出短视频，单条最高播放 47.2 万，账号内容密度显著提升。</p>
+      </div>
+    </div>
+
+    <div class="proj" style="--ar:231/357;">
+      <div class="thumb"><img src="assets/kol-2p6m.jpg" alt="KOL 合作案例 260万播放" loading="lazy"><div class="metric">2.6M 播放</div></div>
+      <div class="body">
+        <div class="cat">KOL · 红人合作</div>
+        <h3>头部达人开箱种草</h3>
+        <p>头部红人多色系列展示视频，单条播放 260 万，是全年播放量最高的红人合作案例。</p>
+      </div>
+    </div>
+
+    <div class="proj" style="--ar:900/1635;">
+      <div class="thumb"><img src="assets/grid-xmas1.jpg" alt="圣诞节点内容矩阵" loading="lazy"></div>
+      <div class="body">
+        <div class="cat">TikTok · 节日营销</div>
+        <h3>圣诞礼物季内容策划</h3>
+        <p>围绕 Stocking Stuffer / Christmas Gift 主题产出系列内容，单条最高播放 152.3 万。</p>
+      </div>
+    </div>
+
+    <div class="proj" style="--ar:800/1002;">
+      <div class="thumb"><img src="assets/campaign-newlaunch.jpg" alt="新品发布抽奖活动" loading="lazy"></div>
+      <div class="body">
+        <div class="cat">站外营销 · 站外活动</div>
+        <h3>新品发布 Giveaway 活动</h3>
+        <p>联动 MacBook / Amazon 礼卡等奖品策划新品上市抽奖，单帖互动评论 4,693 条。</p>
+      </div>
+    </div>
+
+    <div class="proj" style="--ar:900/1635;">
+      <div class="thumb"><img src="assets/grid-xmas2.jpg" alt="圣诞礼物内容矩阵二" loading="lazy"></div>
+      <div class="body">
+        <div class="cat">TikTok · 节日营销</div>
+        <h3>圣诞礼物清单系列</h3>
+        <p>Gift for Her / Christmas Stuffers 主题矩阵，其中一条视频播放突破 220 万。</p>
+      </div>
+    </div>
+
+    <div class="proj" style="--ar:800/996;">
+      <div class="thumb"><img src="assets/campaign-mothersday.jpg" alt="母亲节抽奖活动" loading="lazy"></div>
+      <div class="body">
+        <div class="cat">站外营销 · 站外活动</div>
+        <h3>母亲节主题 Giveaway</h3>
+        <p>三档奖品组合策划母亲节营销活动，单帖点赞 3,859，评论破 1 万，带动品牌曝光。</p>
+      </div>
+    </div>
+
+    <div class="proj" style="--ar:900/1605;">
+      <div class="thumb"><img src="assets/grid-summer.jpg" alt="夏季产品内容矩阵" loading="lazy"></div>
+      <div class="body">
+        <div class="cat">TikTok · 内容矩阵</div>
+        <h3>夏季多色系列上新</h3>
+        <p>结合夏日出行场景拍摄多色新品内容，视觉风格统一，强化产品色彩记忆点。</p>
+      </div>
+    </div>
+
+    <div class="proj" style="--ar:1228/408;">
+      <div class="thumb"><img src="assets/kol-row.jpg" alt="多位红人合作案例" loading="lazy"></div>
+      <div class="body">
+        <div class="cat">KOL · 红人矩阵</div>
+        <h3>头部 / 腰部达人合作矩阵</h3>
+        <p>@officiallyott / @lymonline / @liketobehome / @glazedsunflower 等达人合作，单条最高播放 111 万。</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section about" id="about">
+  <div class="about-text">
+    <div class="kicker" style="color:var(--gray);font-family:var(--mono);font-size:12px;letter-spacing:.16em;margin-bottom:14px;">About Mandy</div>
+    <p>我是李曼绮 Mandy，专注红人营销与社媒增长，擅长把碎片化的达人资源和内容素材，转化成可衡量、可复制的增长路径。</p>
+    <p>2025 年主导红人推广（60%）、社媒运营（30%）、站外投放（10%）三条业务线，全年红人带货销售完成进度 291%，DEAL 完成率 169%。</p>
+    <p>下一步计划：从「流量获取」转向「资产沉淀」，建立可持续内容生产模型与长期红人合伙机制。</p>
+  </div>
+  <div class="skill-list">
+    <div class="skill-row"><span class="n">01</span><span class="t">红人开发与商务谈判</span><span class="p">Influencer BD</span></div>
+    <div class="skill-row"><span class="n">02</span><span class="t">短视频内容策划与拍摄</span><span class="p">Content</span></div>
+    <div class="skill-row"><span class="n">03</span><span class="t">社媒数据分析与复盘</span><span class="p">Analytics</span></div>
+    <div class="skill-row"><span class="n">04</span><span class="t">站外资源投放管理</span><span class="p">Media Buying</span></div>
+    <div class="skill-row"><span class="n">05</span><span class="t">跨部门项目协作</span><span class="p">Project Ops</span></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <h2>Let's talk <span class="lemon-cta">→</span></h2>
+  <div class="foot-grid">
+    <div class="foot-links">
+      <a href="mailto:2411329157@gmail.com">2411329157@gmail.com</a>
+      <a>LinkedIn</a>
+      <a>简历下载</a>
+    </div>
+    <div class="foot-note">MANQI LI · MANDY — © 2026</div>
+  </div>
+</footer>
+
+<script>
+  // ---- Hero: sequential mouse-follow floating cards ----
+  const field = document.getElementById('heroField');
+  const positions = [
+    {top:'14%', left:'62%'},
+    {top:'46%', left:'74%'},
+    {top:'60%', left:'40%'},
+    {top:'18%', left:'82%'},
+    {top:'38%', left:'52%'},
+  ];
+  const images = ['assets/float-1.jpg','assets/float-2.jpg','assets/float-3.jpg','assets/float-4.jpg','assets/float-5.jpg'];
+  const labels = ['56.6万播放','2.6M播放','NEW LAUNCH','MOTHER\'S DAY','KOL x130'];
+  const cards = positions.map((p,i)=>{
+    const el = document.createElement('div');
+    el.className='float-card';
+    el.style.top=p.top; el.style.left=p.left;
+    el.style.backgroundImage = `url(${images[i]})`;
+    el.innerHTML = `<span class="tag">${labels[i]}</span>`;
+    field.appendChild(el);
+    return el;
+  });
+  // sequential reveal on load
+  cards.forEach((c,i)=>{
+    setTimeout(()=>c.classList.add('show'), 260 + i*220);
+  });
+  // mouse parallax
+  const hero = document.getElementById('hero');
+  hero.addEventListener('mousemove', (e)=>{
+    const {clientX:x, clientY:y} = e;
+    const cx = window.innerWidth/2, cy = window.innerHeight/2;
+    const dx = (x-cx)/cx, dy = (y-cy)/cy;
+    cards.forEach((c,i)=>{
+      const depth = (i+1)*8;
+      c.style.transform = `translate3d(${dx*depth}px, ${dy*depth + (c.classList.contains('show')?0:26)}px, 0) scale(1)`;
+    });
+  });
+
+  // ---- Masonry scroll reveal ----
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+  }, {threshold:0.15});
+  document.querySelectorAll('.proj').forEach(p=>io.observe(p));
+</script>
+
+</body>
+</html>
