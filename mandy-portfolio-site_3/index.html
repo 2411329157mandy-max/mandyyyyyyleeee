@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MANQI LI — Growth &amp; Influencer Marketing Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #0A0A0A;
+    --paper: #F4F4F2;
+    --paper-2: #EAEAE7;
+    --line: rgba(10,10,10,0.12);
+    --line-dark: rgba(255,255,255,0.14);
+    --lemon: #F3E35C;
+    --gray: #8C8C88;
+    --mono: 'Space Grotesk', sans-serif;
+    --sc: 'Noto Sans SC', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sc);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{display:block;width:100%;height:100%;object-fit:cover;}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:28px 48px;
+    mix-blend-mode:difference;
+    color:#fff;
+  }
+  .nav-mark{font-family:var(--mono);font-weight:700;font-size:15px;letter-spacing:0.12em;}
+  .nav-links{display:flex;gap:36px;font-size:13px;letter-spacing:0.06em;}
+  .nav-links span{opacity:0.55;font-family:var(--mono);font-size:11px;margin-right:6px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    height:100vh;
+    min-height:760px;
+    background:radial-gradient(120% 120% at 20% 10%, #1c1c1c 0%, var(--ink) 55%, #000 100%);
+    color:#fff;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    overflow:hidden;
+    cursor:crosshair;
+  }
+  .ghost-word{
+    position:absolute;
+    top:6%;left:50%;transform:translateX(-50%);
+    font-family:var(--mono);font-weight:700;
+    font-size:clamp(80px,20vw,320px);
+    color:transparent;
+    -webkit-text-stroke:1px rgba(255,255,255,0.06);
+    white-space:nowrap;
+    pointer-events:none;
+    letter-spacing:-0.02em;
+    z-index:0;
+    user-select:none;
+  }
+  .hero-field{
+    position:absolute; inset:0;
+    pointer-events:none;
+    z-index:1;
+  }
+  .hover-card{
+    position:absolute;
+    width:190px;height:240px;
+    top:0;left:0;
+    border:1px solid rgba(255,255,255,0.22);
+    background-size:cover;background-position:center;
+    opacity:0;
+    transform:translate3d(-50%,-50%,0) scale(.9);
+    transition:opacity .45s ease, transform .45s cubic-bezier(.2,.7,.2,1);
+    will-change:transform,opacity;
+  }
+  .hover-card::after{
+    content:'';
+    position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.6) 100%);
+  }
+  .hover-card.show{opacity:1; transform:translate3d(-50%,-50%,0) scale(1);}
+
+  .hero-hint{
+    position:absolute; top:120px; left:48px; z-index:5;
+    font-family:var(--mono); font-size:11px; letter-spacing:.18em;
+    color:rgba(255,255,255,0.4); text-transform:uppercase;
+    display:flex; align-items:center; gap:8px;
+  }
+  .hero-hint .dot{width:5px;height:5px;border-radius:50%;background:var(--lemon);}
+
+  .hero-copy{
+    position:relative;z-index:5;
+    padding:0 48px 64px;
+  }
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;letter-spacing:.2em;
+    color:#fff; text-transform:uppercase;
+    margin-bottom:18px;
+    display:flex;align-items:center;gap:10px;
+    opacity:.75;
+  }
+  .eyebrow::before{content:'';width:26px;height:1px;background:#fff;display:inline-block;opacity:.6;}
+
+  h1.name{
+    font-family:var(--mono);
+    font-weight:700;
+    font-size:clamp(52px, 9.5vw, 136px);
+    line-height:0.92;
+    letter-spacing:-0.01em;
+    text-transform:uppercase;
+  }
+  h1.name em{
+    font-style:normal;
+    color:transparent;
+    -webkit-text-stroke:1.5px rgba(255,255,255,0.9);
+  }
+  .hero-sub{
+    margin-top:24px;
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:48px;
+    flex-wrap:wrap;
+    border-top:1px solid var(--line-dark);
+    padding-top:24px;
+  }
+  .role-line{
+    font-size:15px;
+    color:rgba(255,255,255,0.6);
+    font-family:var(--sc);
+    max-width:320px;
+  }
+  .role-line b{color:#fff;font-weight:500;}
+  .bio-lemon{
+    max-width:560px;
+    color:var(--lemon);
+    font-size:16px;
+    line-height:1.75;
+    font-weight:500;
+    letter-spacing:.01em;
+  }
+  .chip-row{
+    display:flex;flex-wrap:wrap;gap:10px;
+    margin-top:24px;
+  }
+  .chip{
+    font-family:var(--mono);font-size:11px;letter-spacing:.05em;
+    color:rgba(255,255,255,0.75);
+    border:1px solid rgba(255,255,255,0.22);
+    padding:7px 14px;
+    text-transform:uppercase;
+  }
+  .scroll-cue{
+    position:absolute;right:48px;bottom:28px;
+    font-family:var(--mono);font-size:11px;color:rgba(255,255,255,0.5);
+    display:flex;align-items:center;gap:8px;
+    writing-mode:vertical-rl;
+    z-index:5;
+  }
+  .scroll-cue .dot{width:6px;height:6px;border-radius:50%;background:var(--lemon);writing-mode:horizontal-tb;}
+
+  /* ---------- STATS ---------- */
+  .stats{
+    background:var(--ink);
+    color:#fff;
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+  }
+  @media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr);}}
+  .stat{
+    padding:40px 26px;
+    border-right:1px solid var(--line-dark);
+    border-bottom:1px solid var(--line-dark);
+    position:relative;
+  }
+  .stat:last-child{border-right:none;}
+  @media(max-width:900px){ .stat:nth-child(2n){border-right:none;} }
+  .stat .num{
+    font-family:var(--mono);font-weight:700;
+    font-size:clamp(24px,2.6vw,36px);
+    color:#fff;
+  }
+  .stat .num sup{font-size:0.42em;margin-left:2px;color:var(--lemon);font-weight:600;}
+  .stat .label{margin-top:8px;font-size:12.5px;color:rgba(255,255,255,0.5);line-height:1.5;}
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section{padding:110px 48px;}
+  .section-head{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    margin-bottom:52px;flex-wrap:wrap;gap:20px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:24px;
+  }
+  .section-head .kicker{
+    font-family:var(--mono);font-size:12px;letter-spacing:.16em;
+    color:var(--gray);text-transform:uppercase;margin-bottom:10px;
+  }
+  .section-head h2{
+    font-size:clamp(28px,3.4vw,44px);
+    font-weight:700;
+    letter-spacing:-0.01em;
+  }
+  .section-head p{max-width:320px;font-size:14px;color:#5b5b58;line-height:1.7;}
+
+  /* ---------- MASONRY ---------- */
+  .masonry{
+    column-count:3;
+    column-gap:2px;
+    background:var(--line);
+  }
+  @media(max-width:1000px){.masonry{column-count:2;}}
+  @media(max-width:640px){.masonry{column-count:1;}}
+  .proj{
+    break-inside:avoid;
+    background:var(--paper);
+    margin-bottom:2px;
+    overflow:hidden;
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .proj.in{opacity:1;transform:translateY(0);}
+  .proj .thumb{
+    width:100%;
+    aspect-ratio:var(--ar,4/3);
+    position:relative;
+    overflow:hidden;
+    background:#000;
+  }
+  .proj .thumb img{transition:transform .5s ease;}
+  .proj:hover .thumb img{transform:scale(1.04);}
+  .proj .thumb .metric{
+    position:absolute;left:16px;bottom:16px;
+    font-family:var(--mono);font-weight:700;color:#fff;font-size:22px;
+    text-shadow:0 2px 14px rgba(0,0,0,0.55);
+    z-index:2;
+  }
+  .proj .thumb::before{
+    content:'';position:absolute;inset:0;z-index:1;
+    background:linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%);
+  }
+  .proj .body{padding:18px 20px 22px;}
+  .proj .cat{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--gray);text-transform:uppercase;}
+  .proj h3{font-size:16.5px;font-weight:700;margin-top:6px;}
+  .proj p{font-size:12.5px;color:#5b5b58;margin-top:6px;line-height:1.55;}
+
+  /* ---------- ABOUT / SKILLS ---------- */
+  .about{
+    background:var(--paper-2);
+    display:grid;grid-template-columns:0.9fr 1.1fr;gap:60px;
+  }
+  @media(max-width:900px){.about{grid-template-columns:1fr;}}
+  .about-text p{font-size:15px;line-height:1.85;color:#33332f;margin-bottom:16px;}
+  .capability-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .cap-cell{
+    background:var(--paper-2);
+    padding:26px 22px;
+  }
+  .cap-cell .pct{
+    font-family:var(--mono);font-weight:700;font-size:22px;
+  }
+  .cap-cell .lbl{font-size:13px;color:#5b5b58;margin-top:6px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--ink);color:#fff;
+    padding:90px 48px 40px;
+  }
+  footer h2{
+    font-family:var(--mono);
+    font-size:clamp(32px,6vw,72px);
+    font-weight:700;letter-spacing:-0.01em;
+    margin-bottom:30px;
+  }
+  footer .lemon-cta{color:var(--lemon);}
+  .foot-grid{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    padding-top:40px;border-top:1px solid var(--line-dark);
+    flex-wrap:wrap;gap:20px;
+  }
+  .foot-links{display:flex;gap:28px;font-size:13px;color:rgba(255,255,255,0.6);}
+  .foot-links a:hover{color:var(--lemon);}
+  .foot-note{font-family:var(--mono);font-size:11px;color:rgba(255,255,255,0.35);}
+
+  ::selection{background:var(--lemon);color:#0A0A0A;}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-mark">李曼绮 / MANQI LI</div>
+  <div class="nav-links">
+    <a href="#work"><span>01</span>WORK</a>
+    <a href="#about"><span>02</span>ABOUT</a>
+    <a href="#contact"><span>03</span>CONTACT</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="ghost-word">GROWTH</div>
+  <div class="hero-field" id="heroField"></div>
+  <div class="hero-hint"><span class="dot"></span>MOVE YOUR CURSOR</div>
+  <div class="hero-copy">
+    <div class="eyebrow">Growth &amp; Influencer Marketing · 2025 Review</div>
+    <h1 class="name">MANQI <em>LI</em></h1>
+    <div class="hero-sub">
+      <div class="role-line">品牌营销中心 · <b>红人 / 社媒 / 站外增长</b><br/>用数据驱动内容，用内容驱动增长。</div>
+      <div class="bio-lemon">一年内带动 37,000+ 转化订单，GMV 达 $30万，粉丝增长 1021%，全年红人矩阵曝光视频 1700w+，与 270+ KOL 合作跑出可复制的红人增长模型。</div>
+    </div>
+    <div class="chip-row">
+      <span class="chip">红人矩阵搭建</span>
+      <span class="chip">内容策划 &amp; 拍摄</span>
+      <span class="chip">站外投放</span>
+      <span class="chip">数据复盘</span>
+    </div>
+  </div>
+  <div class="scroll-cue"><span class="dot"></span>SCROLL</div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stat"><div class="num">37,000<sup>+</sup></div><div class="label">全年转化订单</div></div>
+  <div class="stat"><div class="num">$30<sup>万</sup></div><div class="label">红人渠道 GMV</div></div>
+  <div class="stat"><div class="num">1021<sup>%</sup></div><div class="label">TikTok 粉丝同比增长</div></div>
+  <div class="stat"><div class="num">1700<sup>w+</sup></div><div class="label">红人矩阵曝光视频量</div></div>
+  <div class="stat"><div class="num">270<sup>+</sup></div><div class="label">合作 KOL 数量</div></div>
+</section>
+
+<!-- WORK / MASONRY -->
+<section class="section" id="work">
+  <div class="section-head">
+    <div>
+      <div class="kicker">Selected Work · 2025</div>
+      <h2>项目瀑布流</h2>
+    </div>
+    <p>红人推广、社媒运营、站外投放三条线的年度真实案例截图，均来自 TikTok / Instagram 实际运营数据。</p>
+  </div>
+
+  <div class="masonry" id="masonry">
+
+    <div class="proj" style="--ar:394/620;">
+      <div class="thumb"><img src="assets/hero-cocktail.jpg" alt="夏日场景植入内容 56.6万播放" loading="lazy"><div class="metric">56.6万播放</div></div>
+      <div class="body">
+        <div class="cat">TikTok · 场景化内容</div>
+        <h3>夏日海边场景植入</h3>
+        <p>结合饮品、水果等生活场景拍摄产品植入，单条播放 56.6 万。</p>
+      </div>
+    </div>
+
+    <div class="proj" style="--ar:656/875;">
+      <div class="thumb"><img src="assets/campaign-summer-grid2.jpg" alt="母亲节大促内容 44万播放" loading="lazy"><div class="metric">44万播放</div></div>
+      <div class="body">
+        <div class="cat">TikTok · 促销节点</div>
+        <h3>母亲节大促内容矩阵</h3>
+        <p>Mother's Day Sale 主题内容，单条播放 44 万，直接拉动促销转化。</p>
+      </div>
+    </div>
+
+    <div class="proj" style="--ar:231/357;">
+      <div class="thumb"><img src="assets/kol-2p6m.jpg" alt="KOL 合作案例 260万播放" loading="lazy"><div class="metric">2.6M 播放</div></div>
+      <div class="body">
+        <div class="cat">KOL · 红人合作</div>
+        <h3>头部达人开箱种草</h3>
+        <p>头部红人多色系列展示视频，全年播放量最高的红人合作案例。</p>
+      </div>
+    </div>
+
+    <div class="proj" style="--ar:900/1605;">
+      <div class="thumb"><img src="assets/grid-spring.jpg" alt="春季内容矩阵" loading="lazy"></div>
+      <div class="body">
+        <div class="cat">TikTok · 内容矩阵</div>
+        <h3>春季场景内容矩阵</h3>
+        <p>围绕春季出行、居家场景批量产出短视频，单条最高播放 47.2 万。</p>
+      </div>
+    </div>
+
+    <div class="proj" style="--ar:800/1066;">
+      <div class="thumb"><img src="assets/campaign-newlaunch2.jpg" alt="新品发布抽奖活动" loading="lazy"></div>
+      <div class="body">
+        <div class="cat">站外营销 · 站外活动</div>
+        <h3>新品发布 Giveaway 活动</h3>
+        <p>联动 MacBook / Amazon 礼卡策划新品上市抽奖，单帖评论 4,693 条。</p>
+      </div>
+    </div>
+
+    <div class="proj" style="--ar:900/1635;">
+      <div class="thumb"><img src="assets/grid-xmas1.jpg" alt="圣诞节点内容矩阵" loading="lazy"></div>
+      <div class="body">
+        <div class="cat">TikTok · 节日营销</div>
+        <h3>圣诞礼物季内容策划</h3>
+        <p>Stocking Stuffer / Christmas Gift 系列内容，单条最高播放 152.3 万。</p>
+      </div>
+    </div>
+
+    <div class="proj" style="--ar:800/1066;">
+      <div class="thumb"><img src="assets/campaign-mothersday2.jpg" alt="母亲节抽奖活动" loading="lazy"></div>
+      <div class="body">
+        <div class="cat">站外营销 · 站外活动</div>
+        <h3>母亲节主题 Giveaway</h3>
+        <p>三档奖品组合策划营销活动，单帖点赞 3,859，评论破 1 万。</p>
+      </div>
+    </div>
+
+    <div class="proj" style="--ar:1000/1333;">
+      <div class="thumb"><img src="assets/kol-grid2.jpg" alt="多位红人合作案例" loading="lazy"></div>
+      <div class="body">
+        <div class="cat">KOL · 红人矩阵</div>
+        <h3>头部 / 腰部达人合作矩阵</h3>
+        <p>多位美区达人合作种草，单条最高播放 111 万。</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section about" id="about">
+  <div class="about-text">
+    <div class="kicker" style="color:var(--gray);font-family:var(--mono);font-size:12px;letter-spacing:.16em;margin-bottom:14px;">About</div>
+    <p>我是李曼绮，专注红人营销与社媒增长，擅长把碎片化的达人资源和内容素材，转化成可衡量、可复制的增长路径。</p>
+    <p>2025 年主导红人推广、社媒运营、站外投放三条业务线，全年带动 37,000+ 转化订单，GMV 达 $30 万，与 270+ KOL 建立合作。</p>
+    <p>下一步计划：从「流量获取」转向「资产沉淀」，建立可持续内容生产模型与长期红人合伙机制。</p>
+  </div>
+  <div class="capability-grid">
+    <div class="cap-cell"><div class="pct">291%</div><div class="lbl">红人带货销售完成进度</div></div>
+    <div class="cap-cell"><div class="pct">169%</div><div class="lbl">年度 DEAL 完成率</div></div>
+    <div class="cap-cell"><div class="pct">1021%</div><div class="lbl">TikTok 粉丝同比增长</div></div>
+    <div class="cap-cell"><div class="pct">4.3+</div><div class="lbl">红人带货平均 ROI</div></div>
+    <div class="cap-cell"><div class="pct">270+</div><div class="lbl">全年合作 KOL 数量</div></div>
+    <div class="cap-cell"><div class="pct">1700w+</div><div class="lbl">红人矩阵曝光视频量</div></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <h2>Let's talk <span class="lemon-cta">→</span></h2>
+  <div class="foot-grid">
+    <div class="foot-links">
+      <a href="mailto:2411329157@gmail.com">2411329157@gmail.com</a>
+      <a>LinkedIn</a>
+      <a>简历下载</a>
+    </div>
+    <div class="foot-note">李曼绮 · MANQI LI — © 2026</div>
+  </div>
+</footer>
+
+<script>
+  // ---- Hero: images appear only along the cursor's path, in sequence ----
+  const field = document.getElementById('heroField');
+  const hero = document.getElementById('hero');
+  const images = [
+    'assets/hover-1.jpg','assets/hover-2.jpg','assets/hover-3.jpg',
+    'assets/hover-4.jpg','assets/hover-5.jpg','assets/hover-6.jpg'
+  ];
+  const cards = images.map(src=>{
+    const el = document.createElement('div');
+    el.className='hover-card';
+    el.style.backgroundImage = `url(${src})`;
+    field.appendChild(el);
+    return el;
+  });
+
+  let idx = 0;
+  let lastX = null, lastY = null;
+  const THRESHOLD = 90; // px moved before next image appears
+
+  hero.addEventListener('mousemove', (e)=>{
+    const rect = hero.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    if (lastX === null){ lastX = x; lastY = y; }
+    const dist = Math.hypot(x-lastX, y-lastY);
+
+    if (dist > THRESHOLD){
+      lastX = x; lastY = y;
+      const card = cards[idx % cards.length];
+      idx++;
+      card.style.left = x + 'px';
+      card.style.top = y + 'px';
+      card.classList.add('show');
+      clearTimeout(card._hideTimer);
+      card._hideTimer = setTimeout(()=>card.classList.remove('show'), 900);
+    }
+  });
+
+  hero.addEventListener('mouseleave', ()=>{
+    lastX = null; lastY = null;
+    cards.forEach(c=>c.classList.remove('show'));
+  });
+
+  // ---- Masonry scroll reveal ----
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+  }, {threshold:0.15});
+  document.querySelectorAll('.proj').forEach(p=>io.observe(p));
+</script>
+
+</body>
+</html>
